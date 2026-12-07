@@ -60,8 +60,8 @@ CC BY-SA and public domain terms. They are listed with author, licence and sourc
 
 ## Photo credits for the images in this repository
 
-The pictures under `docs/images` are renderings of point clouds whose colours come from the photos above. They
-are adaptations of those photos and are shared under
+The pictures under `docs/images` and the interactive models under `docs/demo` are renderings of point clouds
+whose colours come from the photos above. They are adaptations of those photos and are shared under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The photos behind each rendering are credited
 in [`credits/`](credits/), one CSV file per reconstruction with the author, licence and source page of every
 photo that was placed in it.

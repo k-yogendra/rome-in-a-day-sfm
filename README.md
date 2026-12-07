@@ -11,7 +11,8 @@ from scratch in NumPy and tested against OpenCV, scikit-learn and SciPy.
 
 <p align="center">
   <img src="docs/images/trevi.gif" alt="Dense reconstruction of the Trevi Fountain" width="640"><br>
-  <em>The Trevi Fountain, reconstructed from 470 tourist photos picked out of 8,987 unsorted ones.</em>
+  <em>The Trevi Fountain, reconstructed from 470 tourist photos picked out of 8,987 unsorted ones.</em><br>
+  <b><a href="https://k-yogendra.github.io/rome-in-a-day-sfm/">Turn the models around in 3D in your browser</a></b>
 </p>
 
 ## Results
@@ -215,6 +216,7 @@ src/romesfm/
 tests/                 64 tests, most of them comparisons with a reference implementation
 scripts/               regenerates the figures and tables of this page
 notebooks/             a guided walkthrough
+docs/                  results, photo credits and the interactive models
 ```
 
 ## Tests
@@ -269,11 +271,12 @@ al., CVPR 2020) and Wikimedia Commons, and was packaged with visual words and re
 Computer Vision course at IIT Gandhinagar. The Taj Mahal photos are from Wikimedia Commons. Sources, licences
 and how to obtain the data are described in [`docs/DATA.md`](docs/DATA.md).
 
-No photos are stored in this repository. The images on this page are renderings of point clouds coloured from
-CC BY and CC BY-SA photos, and are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+No photos are stored in this repository. The images on this page and the interactive models are renderings of
+point clouds coloured from CC BY and CC BY-SA photos, and are shared under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 Every photo behind each rendering is credited, with author, licence and source page, in
 [`docs/credits/`](docs/credits/).
 
 ## License
 
-Code: [MIT](LICENSE). Images under `docs/`: CC BY-SA 4.0, see above.
+Code: [MIT](LICENSE). Images and interactive models under `docs/`: CC BY-SA 4.0, see above.

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rome in a Day: 3D landmarks from unsorted tourist photos</title>
+<meta name="description" content="Interactive 3D models reconstructed from unordered tourist photos by a Structure-from-Motion pipeline written in Python.">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #121216; color: #d8d8de; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px 24px 40px; }
+  h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.25; font-weight: 650; color: #f2f2f5; }
+  p { margin: 0 0 14px; max-width: 68ch; }
+  a { color: #aab4f5; }
+  .lead { color: #b4b4be; }
+  .models { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin: 34px 0 30px; }
+  .model { display: block; border: 1px solid #2a2a33; border-radius: 10px; overflow: hidden; background: #17171d;
+           color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .model:hover, .model:focus-visible { border-color: #aab4f5; transform: translateY(-2px); }
+  .model img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #121216; }
+  .model div { padding: 14px 18px 16px; }
+  .model h2 { margin: 0 0 4px; font-size: 19px; font-weight: 600; color: #f2f2f5; }
+  .model p { margin: 0; font-size: 14px; color: #9a9aa6; }
+  .model span { display: inline-block; margin-top: 10px; font-size: 14px; color: #aab4f5; }
+  footer { margin-top: 34px; padding-top: 18px; border-top: 1px solid #2a2a33; font-size: 13.5px; color: #8c8c96; }
+  footer p { max-width: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rome in a Day: 3D landmarks from unsorted tourist photos</h1>
+  <p class="lead">A Structure-from-Motion pipeline that takes a pile of unordered photos, works out which ones show
+    the same place, and rebuilds each place in 3D. These two models were computed by it; open one to turn it
+    around in your browser.</p>
+  <p><a href="https://github.com/k-yogendra/rome-in-a-day-sfm">Code, method and measured results on GitHub</a></p>
+
+  <div class="models">
+    <a class="model" href="demo/trevi.html">
+      <img src="demo/trevi.jpg" alt="Point cloud of the Trevi Fountain" width="640" height="480">
+      <div>
+        <h2>Trevi Fountain</h2>
+        <p>470 photos picked out of 8,987 unsorted ones. 1.2 million points, 250,000 shown.</p>
+        <span>Open the 3D model &rarr;</span>
+      </div>
+    </a>
+    <a class="model" href="demo/taj_mahal.html">
+      <img src="demo/taj_mahal.jpg" alt="Point cloud of the Taj Mahal" width="640" height="480">
+      <div>
+        <h2>Taj Mahal</h2>
+        <p>74 photos by many different photographers, from a plain folder. 164,000 points.</p>
+        <span>Open the 3D model &rarr;</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="lead">Drag to rotate, scroll or pinch to zoom, shift-drag to pan. The orange markers are the positions
+    the pipeline recovered for the cameras. Each model is a single page of plain WebGL and weighs 2 to 3 MB.</p>
+
+  <footer>
+    <p>Point colours come from photos by Wikimedia Commons contributors, under CC BY and CC BY-SA licences or in
+      the public domain; every photo is credited with author, licence and source page for the
+      <a href="credits/c1_trevi.csv">Trevi Fountain</a> and the <a href="credits/taj_mahal.csv">Taj Mahal</a>.
+      The models are adaptations of those photos, shared under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

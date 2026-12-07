@@ -23,6 +23,7 @@ from romesfm.dataset import RomeCollection
 from romesfm.export import read_cameras, read_ply
 from romesfm.graph import connected_components
 from romesfm.pipeline import load_graph
+from romesfm.viewer import write_viewer
 from romesfm.viz import orbit_frames, plot_match_graph, render_points, save_gif, view_from
 
 NAMES = {
@@ -120,6 +121,18 @@ def labelled(image, text):
     return np.asarray(picture)
 
 
+def write_demo(folder, name, run, title, credits_file):
+    """An interactive page for a finished run, with a thumbnail, for the project's web page (docs/index.html)."""
+    os.makedirs(folder, exist_ok=True)
+    points, colours = read_ply(os.path.join(run, "dense.ply"))
+    cameras = np.array([centre for _, centre, _ in read_cameras(os.path.join(run, "cameras.csv")).values()])
+    note = ('<a href="../">all models</a> &middot; point colours from photos by Wikimedia Commons contributors '
+            f'(<a href="../credits/{credits_file}">credits</a>) &middot; CC BY-SA 4.0')
+    write_viewer(os.path.join(folder, f"{name}.html"), points, colours, cameras, title=title, max_points=250_000,
+                 note=note)
+    Image.fromarray(still(run, size=(640, 480))).save(os.path.join(folder, f"{name}.jpg"), quality=85)
+
+
 def write_credits(path, rows):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as fh:
@@ -200,11 +213,14 @@ def main():
     pair = np.concatenate([still(trevi, "sparse", (720, 540)), still(trevi, "dense", (720, 540))], axis=1)
     Image.fromarray(pair).save(os.path.join(images, "sparse_vs_dense.jpg"), quality=88)
     plot_cameras_against_reference(os.path.join(images, "cameras_vs_reference.png"), trevi, rome, "trevi")
+    demo = os.path.join(args.out, "demo")
+    write_demo(demo, "trevi", trevi, "Trevi Fountain", f"{os.path.basename(trevi)}_trevi.csv")
 
     # ---- a folder of photos: the Taj Mahal
     taj = os.path.join(args.runs, "taj_mahal")
     if os.path.isfile(os.path.join(taj, "dense.ply")):
         Image.fromarray(still(taj, azimuth=-10.0)).save(os.path.join(images, "taj_mahal.jpg"), quality=88)
+        write_demo(demo, "taj_mahal", taj, "Taj Mahal", "taj_mahal.csv")
         if args.taj_photos:
             with open(os.path.join(args.taj_photos, "attribution.csv"), newline="", encoding="utf-8") as fh:
                 rows = list(csv.DictReader(fh))
