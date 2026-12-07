@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "romesfm"
+version = "0.1.0"
+description = "Structure from Motion for unordered photo collections: image retrieval, match graph, incremental SfM and plane-sweep stereo, with the core geometry written from scratch in NumPy."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Yogendra Kumar" }]
+keywords = ["structure-from-motion", "3d-reconstruction", "computer-vision", "multi-view-geometry", "bundle-adjustment"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "opencv-python-headless>=4.8",
+    "scikit-learn>=1.3",
+    "pillow>=10.1",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "scikit-image>=0.22"]
+
+[project.scripts]
+romesfm = "romesfm.cli:main"
+
+[project.urls]
+Repository = "https://github.com/k-yogendra/rome-in-a-day-sfm"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/romesfm"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]  # single-letter names (K, R, t, X, H, F) follow the usual geometry notation
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
