@@ -96,3 +96,6 @@ def test_viewer_is_one_self_contained_page(tmp_path):
     page = path.read_text()
     assert "test scene" in page and "300 points, 5 cameras" in page
     assert "http://" not in page and "https://" not in page  # nothing is loaded from the network
+
+    write_viewer(path, points, colours, note='photos by <a href="credits.csv">many people</a>')
+    assert '<a href="credits.csv">many people</a>' in path.read_text()

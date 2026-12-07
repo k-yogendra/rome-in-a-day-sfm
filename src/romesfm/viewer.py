@@ -19,14 +19,20 @@ _PAGE = """<!doctype html>
 <style>
   html, body { margin: 0; height: 100%; background: #121216; overflow: hidden; }
   canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
-  .hud { position: fixed; left: 14px; color: #d8d8de; font: 13px/1.5 system-ui, sans-serif; pointer-events: none; }
+  .hud { position: fixed; left: 10px; padding: 1px 6px; border-radius: 5px; background: rgba(18, 18, 22, 0.7);
+         color: #d8d8de; font: 13px/1.5 system-ui, sans-serif; pointer-events: none; }
+  .hud:empty { display: none; }
   #title { top: 10px; font-size: 15px; font-weight: 600; }
   #hint { bottom: 10px; color: #8c8c96; }
+  #note { top: 12px; left: auto; right: 10px; max-width: 48%; text-align: right; color: #8c8c96;
+          pointer-events: auto; }
+  #note a { color: #aab4f5; }
 </style>
 </head>
 <body>
 <canvas id="view"></canvas>
 <div id="title" class="hud">__TITLE__ <span style="font-weight:400;color:#8c8c96">&middot; __SUBTITLE__</span></div>
+<div id="note" class="hud">__NOTE__</div>
 <div id="hint" class="hud">drag: rotate &middot; scroll or pinch: zoom &middot; shift-drag: pan &middot;
   + / &minus;: point size &middot; c: cameras</div>
 <script>
@@ -59,7 +65,9 @@ const cloudCol = buffer(bytes(DATA.colours));
 const camPos = buffer(new Float32Array(bytes(DATA.cameras).buffer));
 
 // orbit camera: z is up, the photographers stood on the -y side
-let azimuth = 0.3, elevation = 0.25, distance = DATA.distance, target = [0, 0, 0];
+// in a tall window the width is what limits the view, so start further away
+let azimuth = 0.3, elevation = 0.25, target = [0, 0, 0];
+let distance = DATA.distance * Math.max(1, 0.8 * innerHeight / innerWidth);
 let pointSize = DATA.pointSize, showCameras = true, spinning = true;
 
 function mul(a, b) { const o = new Float32Array(16);
@@ -150,7 +158,7 @@ requestAnimationFrame(draw);
 
 
 def write_viewer(path, points, colours, cameras=None, title="romesfm", max_points=400_000, point_size=0.003,
-                 seed=0):
+                 seed=0, note=""):
     """Save an interactive 3D view of a point cloud as a single HTML file.
 
     Args:
@@ -160,6 +168,7 @@ def write_viewer(path, points, colours, cameras=None, title="romesfm", max_point
         cameras: optional (M, 3) camera positions, drawn as orange markers.
         max_points: the cloud is randomly thinned to this many points.
         point_size: size of a point in world units.
+        note: optional HTML shown in the top right corner, for example a credit line with a link.
     """
     points = np.asarray(points, dtype=np.float64)
     colours = np.asarray(colours, dtype=np.uint8)
@@ -185,6 +194,7 @@ def write_viewer(path, points, colours, cameras=None, title="romesfm", max_point
         "pointSize": point_size,
     }
     subtitle = f"{len(points):,} points" + (f", {len(cameras)} cameras" if len(cameras) else "")
-    page = _PAGE.replace("__TITLE__", title).replace("__SUBTITLE__", subtitle).replace("__DATA__", json.dumps(data))
+    page = _PAGE.replace("__TITLE__", title).replace("__SUBTITLE__", subtitle).replace("__NOTE__", note)
+    page = page.replace("__DATA__", json.dumps(data))
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(page)
